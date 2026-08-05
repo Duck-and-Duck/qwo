@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bative - How it Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#46464f",
+                      "tertiary": "#3f4049",
+                      "tertiary-fixed": "#e3e1ed",
+                      "secondary": "#5e5c6e",
+                      "on-tertiary-fixed": "#1a1b23",
+                      "on-secondary-container": "#646274",
+                      "on-tertiary-container": "#cfcdd9",
+                      "primary-fixed-dim": "#d3bbff",
+                      "on-secondary-fixed-variant": "#464555",
+                      "background": "#f8f9ff",
+                      "surface-container-high": "#dfe9fa",
+                      "surface-bright": "#f8f9ff",
+                      "surface-dim": "#d1dbec",
+                      "on-secondary-fixed": "#1b1a29",
+                      "on-surface": "#121c28",
+                      "tertiary-fixed-dim": "#c7c5d1",
+                      "on-background": "#121c28",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#eef4ff",
+                      "secondary-fixed": "#e4e0f5",
+                      "on-primary-container": "#dac5ff",
+                      "tertiary-container": "#575761",
+                      "on-error": "#ffffff",
+                      "outline": "#7b7486",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#d3bbff",
+                      "secondary-fixed-dim": "#c7c4d8",
+                      "primary": "#5300b7",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#250059",
+                      "secondary-container": "#e4e0f5",
+                      "inverse-surface": "#27313e",
+                      "outline-variant": "#ccc3d7",
+                      "surface-variant": "#d9e3f4",
+                      "surface": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#5b00c5",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-tint": "#7331df",
+                      "primary-container": "#6d28d9",
+                      "surface-container": "#e5eeff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#d9e3f4",
+                      "primary-fixed": "#ebddff",
+                      "on-surface-variant": "#4a4455"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "section-margin": "80px",
+                      "container-padding": "40px",
+                      "element-gap": "16px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-xl": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.05);
+        }
+        .step-glow.active {
+            box-shadow: 0 0 30px rgba(109, 40, 217, 0.4), inset 0 0 20px rgba(109, 40, 217, 0.2);
+            border-color: rgba(109, 40, 217, 0.5);
+            transform: scale(1.02);
+        }
+        .step-glow {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .background-blob {
+            position: absolute;
+            filter: blur(100px);
+            opacity: 0.5;
+            z-index: -1;
+            border-radius: 50%;
+        }
+    </style>
+<!-- GSAP for scroll animations -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden">
+<!-- Ambient 3D/Clay Background Elements -->
+<div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+<div class="background-blob bg-primary-container/20 w-[600px] h-[600px] top-[-100px] left-[-200px]"></div>
+<div class="background-blob bg-surface-tint/15 w-[800px] h-[800px] bottom-[-200px] right-[-300px]"></div>
+<div class="background-blob bg-inverse-primary/30 w-[400px] h-[400px] top-[40%] left-[60%]"></div>
+<!-- Placeholder for actual 3D clay background if available via animation tags, using CSS spheres for now to match prompt -->
+<div class="absolute inset-0 flex items-center justify-center opacity-30" id="bg-camera-rig">
+<!-- Simulated 3D elements that GSAP will rotate -->
+<div class="w-96 h-96 rounded-full bg-gradient-to-tr from-surface-variant to-white shadow-2xl absolute blur-sm transform -translate-x-1/2 -translate-y-1/4"></div>
+</div>
+</div>
+<!-- Top Navigation -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full border border-white/60 bg-white/10 dark:bg-white/5 backdrop-blur-xl shadow-2xl flex justify-between items-center px-8 py-3 max-w-7xl mx-auto z-50">
+<div class="text-2xl font-black text-primary drop-shadow-[0_0_8px_rgba(109,40,217,0.5)]">Bative</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant/80 hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#">Product</a>
+<a class="text-primary border-b-2 border-primary hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#">Solutions</a>
+<a class="text-on-surface-variant/80 hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#">Pricing</a>
+<a class="text-on-surface-variant/80 hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-primary text-on-primary text-label-sm font-label-sm px-6 py-2 rounded-full hover:bg-primary-container transition-colors shadow-[inset_0_2px_4px_rgba(255,255,255,0.3)]">Book Demo</button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-margin px-gutter max-w-7xl mx-auto relative z-10">
+<!-- Header Section -->
+<header class="text-center mb-24 mt-12">
+<h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-xl text-on-surface mb-6">
+                How <span class="text-primary relative inline-block">
+                    Bative
+                    <span class="absolute bottom-0 left-0 w-full h-2 bg-primary/20 blur-sm rounded-full"></span>
+</span> Works
+            </h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl mx-auto">
+                Seamless integration in three simple steps. Our AI receptionist transforms your dental practice's workflow without disrupting your existing systems.
+            </p>
+</header>
+<!-- Timeline Section -->
+<div class="relative max-w-5xl mx-auto">
+<!-- Central Visual Line (Desktop) -->
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-primary/30 to-transparent -translate-x-1/2 rounded-full z-0"></div>
+<!-- Central 3D Sphere Marker that follows scroll -->
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full glass-panel z-20 items-center justify-center shadow-[0_0_30px_rgba(109,40,217,0.3)] border-primary/50" id="scroll-sphere">
+<div class="w-8 h-8 rounded-full bg-primary/80 animate-pulse shadow-[0_0_15px_rgba(109,40,217,0.8)]"></div>
+</div>
+<!-- Steps Container -->
+<div class="flex flex-col gap-12 md:gap-32 relative z-10">
+<!-- Step 1 -->
+<div class="step-card flex flex-col md:flex-row items-center justify-between w-full opacity-0 translate-y-10">
+<div class="w-full md:w-[45%] md:text-right md:pr-12 order-2 md:order-1 mt-6 md:mt-0">
+<div class="glass-panel rounded-3xl p-8 step-glow hover-target">
+<div class="flex items-center gap-4 md:justify-end mb-4">
+<span class="text-primary font-headline-lg text-headline-lg opacity-30">01</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">Connect Line</h2>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Simply forward your existing practice phone number or use a dedicated Bative line. Setup takes less than 5 minutes with zero technical knowledge required.
+                            </p>
+</div>
+</div>
+<div class="w-full md:w-[45%] order-1 md:order-2">
+<div class="relative h-64 rounded-3xl overflow-hidden glass-panel flex items-center justify-center">
+<img class="object-cover w-full h-full opacity-80 mix-blend-multiply" data-alt="A modern smartphone or office phone glowing with a soft purple light in a clean, high-tech dental office setting. The aesthetic is bright, sterile yet inviting, with glassmorphic elements floating around the phone indicating digital connection. Soft 3D clay-like objects in the blurred background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbvGS8Pry0dtLIdgUehw2Kd4ycLnPosQkn__hTZFwx9ItAkHIsu6AV6m1UuGKr2tuIvl3z0Ho1mECcRnAmvMgAp-jXht00ufLDfeaW7P-EqbgPVbx4KdWF_-cvKBNwf0N3EV1mmh-38VXNhcEusoUw_FEy-WouToBiimRPyEnMxeKMQtZ28zX6gZ3Gl7aMXh5kqx9Ogjr27BbmpUuFG6WmAguH7nBMPvfYt88puBo-hN4VTGYfbcDd"/>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="step-card flex flex-col md:flex-row items-center justify-between w-full opacity-0 translate-y-10">
+<div class="w-full md:w-[45%] order-1 md:order-1">
+<div class="relative h-64 rounded-3xl overflow-hidden glass-panel flex items-center justify-center">
+<img class="object-cover w-full h-full opacity-80 mix-blend-multiply" data-alt="Abstract 3D representation of an artificial intelligence brain or neural network connecting seamlessly with digital calendar blocks and patient file folders. The scene is lit with bright, clinical white light and vibrant purple glowing nodes. The style is futuristic glassmorphism crossed with tactile clay textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5XZchYGxNJAA8JYqNr4eHFj5pK2sh32Cmex3g8ztRqZUv3miIiYLieZa2c8pxhblGX9NQFQ9dcDw6bQw2VPZ0JBvTXL74rc_3JYMYU1kM9dlP2NP497vwJDmnM4wcVSDZBTTXqtrKXd8zregHH5-ESGW24MDK1zha_KPF9O7H-jyK6A2XQeom0nCZrdPAIF2ZDi4oMLtKvMfVSoW8YyvQivHYB20dF36HYXjgkp1RFtz42Z4iHYis"/>
+</div>
+</div>
+<div class="w-full md:w-[45%] md:pl-12 order-2 md:order-2 mt-6 md:mt-0">
+<div class="glass-panel rounded-3xl p-8 step-glow hover-target">
+<div class="flex items-center gap-4 mb-4">
+<span class="text-primary font-headline-lg text-headline-lg opacity-30">02</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">AI Learning</h2>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Bative instantly integrates with your Practice Management Software (Dentrix, Eaglesoft, OpenDental). It learns your schedule, preferences, and specific FAQ answers automatically.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="step-card flex flex-col md:flex-row items-center justify-between w-full opacity-0 translate-y-10">
+<div class="w-full md:w-[45%] md:text-right md:pr-12 order-2 md:order-1 mt-6 md:mt-0">
+<div class="glass-panel rounded-3xl p-8 step-glow hover-target">
+<div class="flex items-center gap-4 md:justify-end mb-4">
+<span class="text-primary font-headline-lg text-headline-lg opacity-30">03</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">24/7 Booking</h2>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Go live immediately. Bative handles missed calls, after-hours inquiries, and standard booking flows, talking to patients with a natural, empathetic voice while keeping your calendar full.
+                            </p>
+</div>
+</div>
+<div class="w-full md:w-[45%] order-1 md:order-2">
+<div class="relative h-64 rounded-3xl overflow-hidden glass-panel flex items-center justify-center">
+<img class="object-cover w-full h-full opacity-80 mix-blend-multiply" data-alt="A beautifully styled digital dashboard or calendar interface glowing on a glass tablet, showing new appointments being added automatically. Surrounding the tablet is a pristine dental clinic background heavily blurred to create depth of field. Soft purple ambient lighting highlights the success of the bookings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsShvi4Wp2Nq0CGsKhiCS9O_gQlXgTAMtoVOBv_phlRAEyvw1Nd8KHxpzKdu0qLAKs3OptjOFNG5J8C9lr-51JqJwRTwElQuQsJcILXcaqPakjqDswOJeCylW-oHpUkD9jXefM1M2iVWgnThxdrgcHNUA7HpXRWwKVzfz8R5oylWbamGdtNs0TyT3baMdSBhTteiHixSLQo7mo647FTgUSo1-aAlQe0y18pfXJxOtFsAxe1aKL4d2U"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full rounded-t-[3rem] mt-section-margin bg-white/5 dark:bg-black/20 backdrop-blur-lg border-t border-white/40 flex flex-col md:flex-row justify-between items-center px-gutter py-12 gap-8 relative z-50">
+<div class="text-xl font-bold text-primary">Bative</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Support</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors text-label-sm font-label-sm" href="#">LinkedIn</a>
+<a class="text-on-surface-variant/70 hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Instagram</a>
+</div>
+<div class="text-body-md font-body-md text-on-surface dark:text-on-surface-variant text-sm">
+            © 2025 Bative. AI Dental Receptionist.
+        </div>
+</footer>
+<script>
+        document.addEventListener("DOMContentLoaded", (event) => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate step cards in
+            const cards = gsap.utils.toArray('.step-card');
+            
+            cards.forEach((card, i) => {
+                const glowTarget = card.querySelector('.step-glow');
+                
+                // Fade and slide in
+                gsap.to(card, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 80%",
+                        end: "top 50%",
+                        scrub: 1
+                    }
+                });
+
+                // Toggle active glow state based on scroll position
+                ScrollTrigger.create({
+                    trigger: card,
+                    start: "top center",
+                    end: "bottom center",
+                    onEnter: () => glowTarget.classList.add('active'),
+                    onLeave: () => glowTarget.classList.remove('active'),
+                    onEnterBack: () => glowTarget.classList.add('active'),
+                    onLeaveBack: () => glowTarget.classList.remove('active')
+                });
+            });
+
+            // Move the center sphere along the timeline
+            if (window.innerWidth > 768) {
+                const timelineContainer = document.querySelector('.flex-col.gap-12');
+                const sphere = document.getElementById('scroll-sphere');
+                
+                gsap.to(sphere, {
+                    y: () => timelineContainer.offsetHeight - sphere.offsetHeight,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: timelineContainer,
+                        start: "top center",
+                        end: "bottom center",
+                        scrub: true
+                    }
+                });
+            }
+
+            // Parallax/Rotation on background "camera rig" to simulate 3D pan
+            gsap.to("#bg-camera-rig", {
+                rotationZ: 15,
+                y: 100,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "body",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: true
+                }
+            });
+        });
+    </script>
+</body></html>
